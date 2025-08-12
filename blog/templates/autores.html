@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'blog/estilos_blog.css' %}">
+    <title>Autores Destacados</title>
+</head>
+<body>
+    <header>
+        <img src="{% static 'blog/banner_blog.jpg' %}" alt="Banner del Blog" class="banner">
+        <h1>Autores Destacados</h1>
+    </header>
+    <main>
+        {% for autor in autores %}
+            <div>
+                <h3>{{ autor.nombre }}</h3>
+                <p>País: {{ autor.pais }}<br> Obra Principal: {{ autor.obra }}</p>
+                <img src="{% static 'blog/'|add:autor.foto %}" alt="Foto de {{ autor.nombre }}" width="150">
+            </div>
+        {% endfor %}
+    </main>
+</body>
+</html>

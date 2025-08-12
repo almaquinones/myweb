@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{% static 'blog/estilos_blog.css' %}">
+    <title>Blog PROAbooks</title>
+</head>
+<body>
+    <img src="{% static 'blog/banner_blog.jpg' %}" alt="Banner Blog" class="banner">
+    <h1>Últimos Posts</h1>
+    <ul>
+        {% for post in posts %}
+            <li><a href="#">{{ post.titulo }}</a></li>  <!-- futura vista de detalle -->
+        {% endfor %}
+    </ul>
+</body>
+</html>

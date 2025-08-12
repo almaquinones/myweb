@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/estilos.css' %}">
+    <meta charset="UTF-8">
+    <title>{% block title %}Inicio{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #000000; /* Fondo negro */
+            color: #800000; /* Texto bordó */
+        }
+
+        header {
+            background-color: #800000; /* Fondo bordó */
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #000000; /* Texto negro en el header */
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #000000; /* Texto negro para los enlaces */
+        }
+
+        img.header-img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        h2 {
+            color: #800000; /* Títulos bordó */
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin: 10px 0;
+            font-size: 18px;
+            color: #800000; /* Texto bordó para los elementos de lista */
+        }
+    </style>
+    {% load static %}
+</head>
+<body>
+    <header>
+        <img src="{% static 'images/banner.jpg' %}" class="header-img" alt="Decoración">
+        <h1>Bienvenido a SaborPROA</h1>
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'desayunos' %}">Desayunos</a>
+            <a href="{% url 'almuerzo' %}">Almuerzo</a>
+            <a href="{% url 'cena' %}">Cenas</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        <h2>Platos del Día</h2>
+        <ul>
+            <li>Empanadas de carne</li>
+            <li>Humita en chala</li>
+            <li>Milanesa a la napolitana</li>
+        </ul>
+        {% endblock %}
+    </main>
+</body>
+</html>

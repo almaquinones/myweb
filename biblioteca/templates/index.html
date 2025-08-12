@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-compatible" content="IE-edge">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <link bref={%static'css/styles.css'%} rel="stylesheet">
+    <title>Document</title>
+</head> 
+<body>
+    <h1>Bienvenido a pagina de inicio</h1>
+    <p>Este es el contenidp de la primera pagina,</p>
+    <nav>
+        <ul>
+            <li><a href="{% url 'index' %}">pagina de inicio</a></li>
+            <li><a href="{% url 'pagina1' %}">pagina 1</a></li>
+            <li><a href="{% url 'pagina2' %}">pagina 2</a></li>
+        </ul>
+    </nav>
+
+</body>
+</html>
+
